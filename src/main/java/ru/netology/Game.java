@@ -1,24 +1,24 @@
 package ru.netology;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 public class Game {
-    List<Player> players = new ArrayList<>();
+    private final Map<String, Player> players = new HashMap<>();
 
     public void register(Player player) {
-        players.add(player);
+        players.put(player.getName(), player);
     }
 
     public int round(String playerName1, String playerName2) {
-        Player player1 = findPlayerByName(playerName1);
-        Player player2 = findPlayerByName(playerName2);
+        Player player1 = players.get(playerName1);
+        Player player2 = players.get(playerName2);
 
         if (player1 == null) {
-            throw new NotRegisteredException("Игрок с именем '" + playerName1 + "' не зарегистрирован");
+            return -1;  // -1 означает, что первый игрок не зарегистрирован
         }
         if (player2 == null) {
-            throw new NotRegisteredException("Игрок с именем '" + playerName2 + "' не зарегистрирован");
+            return -2;  // -2 означает, что второй игрок не зарегистрирован
         }
 
         int strength1 = player1.getStrength();
@@ -31,14 +31,5 @@ public class Game {
         } else {
             return 0;
         }
-    }
-
-    private Player findPlayerByName(String name) {
-        for (Player player : players) {
-            if (player.getName().equals(name)) {
-                return player;
-            }
-        }
-        return null;
     }
 }

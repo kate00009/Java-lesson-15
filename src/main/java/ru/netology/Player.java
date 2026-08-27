@@ -1,9 +1,9 @@
 package ru.netology;
 
 public class Player {
-    private final int id;
-    private final String name;
-    private final int strength;
+    private int id;
+    private String name;
+    private int strength;
 
     public Player(int id, String name, int strength) {
         this.id = id;
