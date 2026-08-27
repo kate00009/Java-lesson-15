@@ -1,12 +1,14 @@
 name: Java CI with Maven
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [ main, fast, develop ]  # Явно указываем ветки
+  pull_request:
+    branches: [ main, fast, develop ]
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
-
     steps:
     - uses: actions/checkout@v2
     - name: Set up JDK 11
